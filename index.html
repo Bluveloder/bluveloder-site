@@ -63,6 +63,15 @@ html[data-theme="dark"] .tg .moon{display:none}
 .tg.spin svg{transform:rotate(360deg)}
 html.theming *{transition:background-color .45s,color .45s,border-color .45s,box-shadow .45s!important}
 
+/* music button */
+.mu{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:6;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);display:none;place-items:center;cursor:pointer;
+  box-shadow:0 0 18px var(--glow);transition:transform .2s cubic-bezier(.22,.8,.3,1);-webkit-tap-highlight-color:transparent}
+.mu.has{display:grid}
+.mu:active{transform:scale(.88)}
+.mu svg{width:20px;height:20px}
+.mu:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
 /* quick nav */
 .nav{display:flex;gap:8px;overflow-x:auto;margin:16px -16px 6px;padding:6px 16px;scrollbar-width:none;position:sticky;top:0;z-index:5;
   background:linear-gradient(var(--bg) 60%,transparent)}
@@ -158,7 +167,7 @@ footer{text-align:center;color:var(--soft);font-weight:200;font-size:11px;margin
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
     </button>
-    <div class="t"><h1>Bluveloder</h1><p class="sub">cancle 80% refund ♡ thanks</p></div>
+    <div class="t"><h1 id="shop_name">Bluveloder</h1><p class="sub" id="tagline">cancle 80% refund ♡ thanks</p></div>
   </div>
 
   <nav class="nav rise" style="--i:1">
@@ -168,9 +177,9 @@ footer{text-align:center;color:var(--soft);font-weight:200;font-size:11px;margin
   <section id="contact" class="rise" style="--i:2">
     <div class="h"><h2>CONTACT</h2><i></i></div>
     <div class="btn duo">
-      <a href="https://line.me/R/ti/p/@494yvrrr" target="_blank" rel="noopener"><small>LINE</small>@494yvrrr</a>
+      <a id="line_a" href="https://line.me/R/ti/p/@494yvrrr" target="_blank" rel="noopener"><small>LINE</small><span id="line_label">@494yvrrr</span></a>
       <span class="sep" aria-hidden="true"></span>
-      <a href="https://x.com/cuiveloder" target="_blank" rel="noopener"><small>X</small>@cuiveloder</a>
+      <a id="x_a" href="https://x.com/cuiveloder" target="_blank" rel="noopener"><small>X</small><span id="x_label">@cuiveloder</span></a>
     </div>
   </section>
 
@@ -184,18 +193,18 @@ footer{text-align:center;color:var(--soft);font-weight:200;font-size:11px;margin
 
       <div class="panels" id="panels">
       <div data-panel="kplus">
-        <div class="box"><small>Kasikorn Bank</small>
-          <div class="num"><span>166-8-82128-2</span><button class="copy" data-copy="1668821282">COPY</button></div></div>
-        <div class="box"><small>Account Name</small><div class="val">Apichaya H.</div></div>
+        <div class="box"><small id="kplus_bank">Kasikorn Bank</small>
+          <div class="num"><span id="kplus_number">166-8-82128-2</span><button class="copy" id="kplus_copy" data-copy="1668821282">COPY</button></div></div>
+        <div class="box"><small>Account Name</small><div class="val" id="kplus_name">Apichaya H.</div></div>
         <div class="or">OR</div>
         <div class="qr" id="qrk"></div>
-        <p class="cap">สแกน QR เพื่อชำระเงิน</p>
+        <p class="cap" id="qr_caption">สแกน QR เพื่อชำระเงิน</p>
       </div>
 
       <div data-panel="wallet" hidden>
-        <div class="box"><small>True Money</small>
-          <div class="num"><span>080-302-1172</span><button class="copy" data-copy="0803021172">COPY</button></div></div>
-        <div class="box"><small>Account Name</small><div class="val">Apichaya H.</div></div>
+        <div class="box"><small id="wallet_provider">True Money</small>
+          <div class="num"><span id="wallet_number">080-302-1172</span><button class="copy" id="wallet_copy" data-copy="0803021172">COPY</button></div></div>
+        <div class="box"><small>Account Name</small><div class="val" id="wallet_name">Apichaya H.</div></div>
       </div>
       </div>
     </div>
@@ -205,10 +214,10 @@ footer{text-align:center;color:var(--soft);font-weight:200;font-size:11px;margin
     <div class="h"><h2>TRANSFER NOTE</h2><i></i></div>
     <div class="card">
       <div class="noterow">
-        <div class="box"><small>ชำระเงินกับ</small>
-          <div class="num"><span>line @494yvrrr</span><button class="copy" data-copy="ชำระเงินกับ line @494yvrrr">COPY</button></div></div>
+        <div class="box"><small id="transfer_title">ชำระเงินกับ</small>
+          <div class="num"><span id="transfer_text">line @494yvrrr</span><button class="copy" id="transfer_copy" data-copy="ชำระเงินกับ line @494yvrrr">COPY</button></div></div>
         <span class="sep" aria-hidden="true"></span>
-        <p class="hint"><span>กรุณา</span><span>บันทึก</span><span>ข้อความนี้</span><span>ทุกครั้ง</span><span>ที่ใช้บริการ</span><span>กับทางร้าน</span></p>
+        <p class="hint" id="transfer_hint"><span>กรุณา</span><span>บันทึก</span><span>ข้อความนี้</span><span>ทุกครั้ง</span><span>ที่ใช้บริการ</span><span>กับทางร้าน</span></p>
       </div>
     </div>
   </section>
@@ -216,7 +225,7 @@ footer{text-align:center;color:var(--soft);font-weight:200;font-size:11px;margin
   <section id="rules" class="rise" style="--i:5">
     <div class="h"><h2>RULES</h2><i></i></div>
     <div class="card">
-      <ul class="rules">
+      <ul class="rules" id="rules_list">
         <li>กรุณาตรวจสอบชื่อบัญชีและเลขบัญชีให้ถูกต้อง</li>
         <li>หากโอนผิดบัญชีทางร้านไม่รับผิดชอบแต่อย่างใด</li>
         <li>ยกเลิกงานคืนเงิน 80% หรือ ตามความเหมาะสม</li>
@@ -224,16 +233,18 @@ footer{text-align:center;color:var(--soft);font-weight:200;font-size:11px;margin
     </div>
   </section>
 
-  <footer class="rise" style="--i:6">Bluveloder ♡</footer>
+  <footer class="rise" style="--i:6" id="footer">Bluveloder ♡</footer>
 </div>
+<button class="mu" id="mu" aria-label="เปิด/ปิดเพลง"></button>
+<audio id="audio" loop preload="none"></audio>
 <div class="toast" id="toast">Copied</div>
 
 <script>
-/* ใส่ชื่อไฟล์รูปที่นี่ (วางไว้โฟลเดอร์เดียวกับ index.html) */
-const IMG = { banner: "", avatar: "", qr: "" };   // เช่น banner: "banner.jpg", avatar: "avatar.jpg", qr: "qr.png"
+/* ค่าสำรอง: ใช้เมื่อยังไม่ได้ตั้งรูปในหน้า admin */
+const IMG = { banner: "", avatar: "", qr: "" };
 
 for (const k of ['banner','avatar']) if (IMG[k]) { const e = document.getElementById(k); e.src = IMG[k]; e.hidden = false; }
-document.getElementById('qrk').innerHTML = IMG.qr ? `<img src="${IMG.qr}" alt="QR K PLUS">` : 'ใส่รูป QR ใน IMG.qr';
+document.getElementById('qrk').innerHTML = IMG.qr ? `<img src="${IMG.qr}" alt="QR K PLUS">` : 'ยังไม่ได้ใส่รูป QR';
 
 const panels = document.getElementById('panels');
 const tabsEl = document.querySelector('.tabs');
@@ -338,6 +349,70 @@ document.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => {
   clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove('done'); b.textContent = 'COPY'; box && box.classList.remove('glow'); }, 3000);
   const t = document.getElementById('toast'); t.textContent = rare ? 'Copied ♡ thanks' : 'Copied'; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 3000);
 });
+
+/* ===== ข้อมูลจากหลังบ้าน (Supabase) ===== */
+const SB_URL = "https://ysagdknlohphyaebhfig.supabase.co";
+const SB_KEY = "sb_publishable_7Fg9ZSeOQcSBcHCQbzeyLQ_RZt3THdm";
+const $ = id => document.getElementById(id);
+const okUrl = u => /^https?:\/\//i.test(u || "");
+const digits = v => String(v || "").replace(/\D/g, "");
+
+const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>';
+const ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 6v12M15 6v12"/></svg>';
+const mu = $('mu'), audio = $('audio');
+mu.innerHTML = ICON_PLAY;
+mu.onclick = () => {
+  if (audio.paused) audio.play().then(() => { mu.innerHTML = ICON_PAUSE; }).catch(() => {});
+  else { audio.pause(); mu.innerHTML = ICON_PLAY; }
+};
+
+function applySettings(S){
+  const txt = (id, k) => { if (S[k] !== undefined && $(id)) $(id).textContent = S[k]; };
+  [['shop_name','shop_name'],['tagline','tagline'],['line_label','line_label'],['x_label','x_label'],
+   ['kplus_bank','kplus_bank'],['kplus_number','kplus_number'],['kplus_name','kplus_name'],['qr_caption','qr_caption'],
+   ['wallet_provider','wallet_provider'],['wallet_number','wallet_number'],['wallet_name','wallet_name'],
+   ['transfer_title','transfer_title'],['transfer_text','transfer_text'],['footer','footer']].forEach(([i,k]) => txt(i,k));
+
+  if (S.shop_name) document.title = S.shop_name;
+  if (okUrl(S.line_url)) $('line_a').href = S.line_url;
+  if (okUrl(S.x_url)) $('x_a').href = S.x_url;
+
+  if (S.kplus_number) $('kplus_copy').dataset.copy = digits(S.kplus_number);
+  if (S.wallet_number) $('wallet_copy').dataset.copy = digits(S.wallet_number);
+  if (S.transfer_text !== undefined) $('transfer_copy').dataset.copy = (S.transfer_title || '') + ' ' + S.transfer_text;
+
+  if (S.transfer_hint) {
+    const h = $('transfer_hint'); h.textContent = '';
+    S.transfer_hint.split(/\s+/).filter(Boolean).forEach(w => { const s = document.createElement('span'); s.textContent = w; h.appendChild(s); });
+  }
+  if (S.rules) {
+    const ul = $('rules_list'); ul.textContent = '';
+    S.rules.split('\n').map(s => s.trim()).filter(Boolean).forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+  }
+
+  const banner = okUrl(S.banner_url) ? S.banner_url : IMG.banner;
+  const avatar = okUrl(S.profile_url) ? S.profile_url : IMG.avatar;
+  const qr = okUrl(S.qr_url) ? S.qr_url : IMG.qr;
+  if (banner) { $('banner').src = banner; $('banner').hidden = false; } else $('banner').hidden = true;
+  if (avatar) { $('avatar').src = avatar; $('avatar').hidden = false; } else $('avatar').hidden = true;
+  if (qr) { const im = document.createElement('img'); im.src = qr; im.alt = 'QR'; $('qrk').textContent = ''; $('qrk').appendChild(im); }
+  else $('qrk').textContent = 'ยังไม่ได้ใส่รูป QR';
+
+  if (okUrl(S.music_url)) {
+    if (audio.getAttribute('src') !== S.music_url) audio.src = S.music_url;
+    mu.title = S.music_title || 'เพลง'; mu.classList.add('has');
+  } else { audio.pause(); mu.classList.remove('has'); }
+}
+
+try { const c = JSON.parse(localStorage.getItem('site_cache') || 'null'); if (c) applySettings(c); } catch (e) {}
+fetch(SB_URL + '/rest/v1/site_settings?select=key,value', { headers: { apikey: SB_KEY } })
+  .then(r => r.ok ? r.json() : Promise.reject(r.status))
+  .then(rows => {
+    const S = {}; rows.forEach(r => S[r.key] = r.value);
+    applySettings(S);
+    try { localStorage.setItem('site_cache', JSON.stringify(S)); } catch (e) {}
+  })
+  .catch(err => console.error('load settings failed', err));
 </script>
 </body>
 </html>
